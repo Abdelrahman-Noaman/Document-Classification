@@ -1,256 +1,177 @@
-# 📰 Document Classification Dashboard
+<div align="center">
 
-> A sleek, intelligent FastAPI dashboard for real-time text classification using a fine-tuned AG News model.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=200&section=header&text=Document%20Classification%20Dashboard&fontSize=36&fontColor=ffffff&fontAlignY=35&desc=AI-Powered%20Text%20Classification%20using%20Fine-Tuned%20Transformers&descAlignY=58&descColor=a78bfa&animation=fadeIn" width="100%"/>
 
-![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.95+-green.svg)
-![License](https://img.shields.io/badge/License-MIT-yellow.svg)
+<a href="https://git.io/typing-svg">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&pause=1000&color=A78BFA&center=true&vCenter=true&width=600&lines=Classify+news+in+real+time+%F0%9F%93%B0;Fine-tuned+Transformer+on+AG+News+%F0%9F%A4%96;Built+with+FastAPI+%2B+Python+%E2%9A%A1;Confidence+scoring+on+every+prediction+%F0%9F%93%8A" alt="Typing SVG" />
+</a>
 
-## 🎯 Overview
+<br/>
 
-This project delivers a **production-ready text classification interface** powered by transformer-based deep learning. It combines a robust FastAPI backend with a polished editorial-style frontend to classify documents into four news categories: **World**, **Sports**, **Business**, and **Sci/Tech**.
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![HuggingFace](https://img.shields.io/badge/HuggingFace-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 
-### Key Components
+</div>
 
-- **Backend**: FastAPI server with GPU-optimized inference
-- **Model**: Fine-tuned AG News classifier (HuggingFace Transformers)
-- **Frontend**: Responsive React-inspired UI with real-time confidence visualization
-- **Architecture**: Microservice-ready with RESTful API design
+---
+
+## 🧠 What is this?
+
+A lightweight yet powerful AI dashboard that classifies any news article into one of four categories in real time — using a fine-tuned Transformer model trained on the AG News dataset.
+
+> *"I got tired of reading the news. So I built an AI to categorize it for me."*
+
+---
+
+## 📰 Categories
+
+| Label | Category |
+|-------|----------|
+| 📰 | World |
+| ⚽ | Sports |
+| 💼 | Business |
+| 🔬 | Sci/Tech |
 
 ---
 
 ## ✨ Features
 
-✅ **Real-time Classification** - Instant text categorization with sub-second latency  
-✅ **Confidence Scoring** - Detailed probability breakdown for all categories  
-✅ **Modern UI** - Editorial dashboard with smooth animations and responsive design  
-✅ **REST API** - Complete `/classify` endpoint for programmatic access  
-✅ **Interactive Demo** - Built-in web interface for testing  
-✅ **API Documentation** - Auto-generated Swagger docs at `/docs`
+- 🧠 **Real-time text classification** — instant predictions on any input
+- 📊 **Confidence scoring** — know exactly how sure the model is
+- 📦 **Batch classification** — classify multiple texts at once via `/classify/batch`
+- ⚡ **FastAPI backend** — fast, clean, and production-ready
+- 🎨 **Responsive dashboard UI** — polished editorial design, works on any screen
+- 📄 **Auto-generated API docs** — available at `/docs` via Swagger UI
 
 ---
 
-## 📸 Screenshots
-
-### Dashboard Home
-![Dashboard](./screenshots/dashboard.png)
-*Intuitive interface for submitting text and viewing classification results*
-
-### Classification Results
-![Results](./screenshots/results.png)
-*Real-time confidence scores displayed in an easy-to-read format*
-
----
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Python 3.8 or higher
-- pip or conda package manager
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Abdelrahman-Noaman/Document-Classification.git
-   cd Document-Classification
-   ```
-
-2. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. **Run the application**
-   ```bash
-   python app.py
-   ```
-
-4. **Access the dashboard**
-   Open your browser and navigate to:
-   ```
-   http://localhost:8000
-   ```
-
----
-
-## 📖 Usage
-
-### Web Interface
-1. Paste or type text from an article, report, or headline
-2. Click the **"Classify"** button
-3. View the predicted category and confidence percentages
-
-### API Usage
-
-**Classify text via cURL:**
-```bash
-curl -X POST "http://localhost:8000/classify" \
-  -H "Content-Type: application/json" \
-  -d '{"text": "Your article text here"}'
-```
-
-**Python Example:**
-```python
-import requests
-
-url = "http://localhost:8000/classify"
-payload = {"text": "Apple releases new iPhone with advanced AI features"}
-
-response = requests.post(url, json=payload)
-result = response.json()
-print(f"Category: {result['category']}")
-print(f"Confidence: {result['confidence']:.2%}")
-```
-
-**Response:**
-```json
-{
-  "category": "Sci/Tech",
-  "confidence": 0.9432,
-  "scores": {
-    "World": 0.0234,
-    "Sports": 0.0098,
-    "Business": 0.0236,
-    "Sci/Tech": 0.9432
-  }
-}
-```
-
----
-
-## 📁 Project Structure
+## 🏗️ Project Structure
 
 ```
 Document-Classification/
-├── app.py                          # FastAPI application & routes
-├── requirements.txt                # Python dependencies
-├── README.md                       # Project documentation
-├── ag_news_finetuned_model/        # Pre-trained model files
-│   ├── config.json                 # Model configuration
-│   ├── model.safetensors           # Model weights
-│   ├── tokenizer.json              # Tokenizer vocab
-│   └── tokenizer_config.json       # Tokenizer config
-└── static/                         # Frontend assets
-    ├── index.html                  # Main dashboard page
-    ├── styles.css                  # UI styling
-    └── app.js                      # Client-side logic
+│
+├── app.py                  # FastAPI backend & model loading
+├── requirements.txt        # Python dependencies
+├── static/
+│   ├── index.html          # Frontend dashboard
+│   ├── styles.css          # UI styling
+│   └── app.js              # Frontend logic
+└── ag_news_finetuned_model/ # Fine-tuned Transformer model
 ```
 
 ---
 
-## 🛠️ API Documentation
+## 🚀 Getting Started
 
-### Endpoints
+### 1. Clone the repository
+```bash
+git clone https://github.com/Abdelrahman-Noaman/Document-Classification.git
+cd Document-Classification
+```
 
-#### GET `/`
-Serves the interactive web dashboard.
+### 2. Install dependencies
+```bash
+pip install -r requirements.txt
+```
 
-#### POST `/classify`
-Classifies the provided text.
+### 3. Start the app
+```bash
+python app.py
+```
 
-**Request Body:**
-```json
+### 4. Open your browser
+```
+http://localhost:8000
+```
+
+### 5. Explore the API docs
+```
+http://localhost:8000/docs
+```
+
+---
+
+## 🔌 API Endpoints
+
+### Single Classification
+```http
+POST /classify
+Content-Type: application/json
+
 {
-  "text": "Your text to classify"
+  "text": "NASA launches new satellite into orbit"
 }
 ```
 
 **Response:**
 ```json
 {
-  "category": "World|Sports|Business|Sci/Tech",
-  "confidence": 0.95,
-  "scores": {
-    "World": float,
-    "Sports": float,
-    "Business": float,
-    "Sci/Tech": float
-  }
+  "label": "Sci/Tech",
+  "confidence": 0.97
 }
 ```
 
-#### GET `/docs`
-Interactive API documentation (Swagger UI)
+### Batch Classification
+```http
+POST /classify/batch
+Content-Type: application/json
 
----
-
-## 🔧 Configuration
-
-The application runs on **port 8000** by default. To change this, modify `app.py`:
-
-```python
-uvicorn.run(app, host="0.0.0.0", port=8000)
+{
+  "texts": [
+    "Stock markets hit record highs",
+    "Brazil wins the World Cup"
+  ]
+}
 ```
 
 ---
 
-## 📦 Dependencies
+## 🤖 Model Details
 
-- **FastAPI** (0.95+) - Web framework
-- **Uvicorn** (0.23+) - ASGI server
-- **Transformers** (4.0+) - Model loading & inference
-- **PyTorch** (2.0+) - Deep learning framework
-
-See `requirements.txt` for exact versions.
-
----
-
-## 🎓 Model Information
-
-- **Base Model**: Distilbert-base-uncased
-- **Fine-tuned on**: AG News Dataset
-- **Categories**: 4 (World, Sports, Business, Sci/Tech)
-- **Accuracy**: 90%+ on test set
+| Property | Value |
+|----------|-------|
+| Base Model | DistilBERT / BERT (fine-tuned) |
+| Dataset | AG News |
+| Classes | 4 (World, Sports, Business, Sci/Tech) |
+| Framework | Hugging Face Transformers + PyTorch |
+| Serving | FastAPI |
 
 ---
 
-## 💡 Performance Tips
+## 💡 What I Learned
 
-- **First Request**: Slightly slower (model loading)
-- **GPU Support**: Automatically uses GPU if available
-- **Batch Processing**: Modify `app.py` for multi-document batches
-- **Caching**: Consider adding Redis for repeated queries
+Fine-tuning a Transformer model forces you to think differently. You stop seeing text as words and start seeing it as patterns, weights, and probabilities. When the model gets it wrong, you do not just fix a bug — you rethink the whole approach.
 
----
-
-## 🐛 Troubleshooting
-
-**Issue: Port 8000 already in use**
-```bash
-# Use a different port
-python app.py --port 8001
-```
-
-**Issue: CUDA out of memory**
-- Reduce batch size in `app.py`
-- Or use CPU by modifying device settings
-
-**Issue: Model not found**
-- Ensure `ag_news_finetuned_model/` directory exists
-- Check that all model files are present
+This project gave me deep hands-on experience in:
+- NLP and Transformer fine-tuning
+- REST API design with FastAPI
+- AI model deployment and serving
+- Building production-grade AI dashboards
 
 ---
 
-## 📝 License
+## 👨‍💻 Author
 
-MIT License - See LICENSE file for details
+<div align="center">
 
----
+**Abdelrahman Noaman Mohammed**
 
-## 🤝 Contributing
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/abdelrahman-noaman-74b188175)
+[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Abdelrahman-Noaman)
+[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:abdelrahmannuaman6@gmail.com)
 
-Contributions are welcome! Feel free to:
-- Report issues
-- Submit pull requests
-- Suggest improvements
-
----
-
-## 📧 Contact & Support
-
-For questions or support, please open an issue on GitHub.
+</div>
 
 ---
 
-**Happy Classifying! 🚀**
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:24243e,50:302b63,100:0f0c29&height=120&section=footer" width="100%"/>
+
+*"The best way to understand AI is to build with it."*
+
+</div>
