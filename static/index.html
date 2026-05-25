@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document Classification Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="scene">
+    <div class="scene__glow"></div>
+    <div class="scene__grid"></div>
+
+    <main class="layout">
+      <section class="brand-panel reveal">
+        <div class="brand-badge">Document Classifier</div>
+        <h1>Classify text faster
+          <span>with intelligent clarity.</span>
+        </h1>
+        <p>Analyze article text and get a clean category output for news topics. This interface is linked directly to the AG News fine-tuned model, making text classification approachable and reliable.</p>
+        <div class="brand-factset">
+          <div>
+            <strong>Categories</strong>
+            <span>World · Sports · Business · Sci/Tech</span>
+          </div>
+          <div>
+            <strong>Focused on</strong>
+            <span>accurate labels, quick workflows, clear results</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <article class="panel panel--input reveal delay-1">
+          <div class="panel__header">
+            <span class="panel__label">Source copy</span>
+            <p class="panel__hint">Paste text from an article, report, or headline.</p>
+          </div>
+          <label class="field" for="inputText">
+            <textarea id="inputText" rows="10" placeholder="Start typing or paste your text here..." aria-label="Document text input"></textarea>
+          </label>
+          <div class="panel__actions">
+            <button id="classifyBtn" type="button">Classify</button>
+            <button id="resetBtn" type="button" class="secondary">Reset</button>
+          </div>
+          <p id="status" class="status" aria-live="polite">Ready to classify.</p>
+        </article>
+
+        <article class="panel panel--result reveal delay-2" id="resultCard" aria-live="polite">
+          <div class="panel__header">
+            <span class="panel__label">Classification</span>
+            <div class="badge" id="labelBadge">Awaiting input</div>
+          </div>
+          <div class="panel__body">
+            <div class="summary">
+              <p class="summary__text">Prediction confidence</p>
+              <strong class="summary__value" id="confidenceValue">—</strong>
+            </div>
+            <div class="score-grid" id="scoreList"></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
